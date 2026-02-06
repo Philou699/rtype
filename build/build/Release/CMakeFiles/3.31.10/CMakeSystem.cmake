@@ -1,0 +1,15 @@
+set(CMAKE_HOST_SYSTEM "Linux-6.17.11-300.fc43.x86_64")
+set(CMAKE_HOST_SYSTEM_NAME "Linux")
+set(CMAKE_HOST_SYSTEM_VERSION "6.17.11-300.fc43.x86_64")
+set(CMAKE_HOST_SYSTEM_PROCESSOR "x86_64")
+
+include("/home/philou/tek/tek3/G-CPP-500-LYN-5-2-rtype-1/build/build/Release/generators/conan_toolchain.cmake")
+
+set(CMAKE_SYSTEM "Linux-6.17.11-300.fc43.x86_64")
+set(CMAKE_SYSTEM_NAME "Linux")
+set(CMAKE_SYSTEM_VERSION "6.17.11-300.fc43.x86_64")
+set(CMAKE_SYSTEM_PROCESSOR "x86_64")
+
+set(CMAKE_CROSSCOMPILING "FALSE")
+
+set(CMAKE_SYSTEM_LOADED 1)

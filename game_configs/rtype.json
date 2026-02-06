@@ -1,0 +1,823 @@
+{
+  "game": {
+    "name": "R-Type",
+    "version": "1.0.0",
+    "window": {
+      "width": 1920,
+      "height": 1080,
+      "title": "R-Type - Space Shooter"
+    }
+  },
+  "entities": [
+    {
+      "id": "player",
+      "type": "player",
+      "components": {
+        "position": {
+          "x": 100,
+          "y": 540
+        },
+        "velocity": {
+          "vx": 0,
+          "vy": 0
+        },
+        "sprite": {
+          "texture": "player",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 33.2,
+            "height": 17.2
+          },
+          "scaleX": 3.0,
+          "scaleY": 3.0,
+          "layer": 1,
+          "centerOrigin": true,
+          "animated": true
+        },
+        "player": {
+          "speed": 380.0,
+          "health": 100,
+          "maxHealth": 100
+        }
+      }
+    },
+    {
+      "id": "enemy_basic_1",
+      "type": "enemy",
+      "components": {
+        "position": {
+          "x": 1800,
+          "y": 200
+        },
+        "velocity": {
+          "vx": -100,
+          "vy": 0
+        },
+        "sprite": {
+          "texture": "enemy_1",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 33.3125,
+            "height": 36
+          },
+          "scaleX": 2.5,
+          "scaleY": 2.5,
+          "layer": 1,
+          "animated": true
+        },
+        "enemy": {
+          "speed": 200.0,
+          "health": 10,
+          "damage": 10,
+          "shootInterval": 2.0,
+          "score": 100
+        },
+        "collision": {
+          "width": 50,
+          "height": 54,
+          "layer": 1
+        }
+      }
+    },
+    {
+      "id": "enemy_advanced_1",
+      "type": "enemy",
+      "components": {
+        "position": {
+          "x": 1800,
+          "y": 540
+        },
+        "velocity": {
+          "vx": -306.066,
+          "vy": 306.066
+        },
+        "sprite": {
+          "texture": "enemy_2",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 33.33,
+            "height": 34
+          },
+          "scaleX": 2.5,
+          "scaleY": 2.5,
+          "layer": 1,
+          "animated": true
+        },
+        "enemy": {
+          "speed": 300.0,
+          "health": 30,
+          "damage": 30,
+          "shootInterval": 2,
+          "score": 200
+        },
+        "collision": {
+          "width": 66,
+          "height": 72,
+          "layer": 1
+        }
+      }
+    },
+    {
+      "id": "enemy_chasing_1",
+      "type": "enemy",
+      "components": {
+        "position": {
+          "x": 1800,
+          "y": 400
+        },
+        "velocity": {
+          "vx": 0,
+          "vy": 0
+        },
+        "sprite": {
+          "texture": "enemy_3",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 34,
+            "height": 34
+          },
+          "scaleX": 2.5,
+          "scaleY": 2.5,
+          "layer": 1,
+          "animated": true
+        },
+        "enemy": {
+          "speed": 250.0,
+          "health": 20,
+          "damage": 20,
+          "shootInterval": 999999.0,
+          "score": 300
+        },
+        "chasingEnemyBehavior": {
+          "chaseSpeed": 250.0,
+          "detectionRange": 0.0
+        },
+        "collision": {
+          "width": 34,
+          "height": 34,
+          "layer": 1
+        }
+      }
+    },
+    {
+      "id": "boss_1",
+      "type": "enemy",
+      "components": {
+        "position": {
+          "x": 1200,
+          "y": 540
+        },
+        "velocity": {
+          "vx": 0.0,
+          "vy": 0.0
+        },
+        "sprite": {
+          "texture": "boss_1",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 180,
+            "height": 208.5
+          },
+          "scaleX": 2.5,
+          "scaleY": 2.5,
+          "layer": 1,
+          "animated": false
+        },
+        "enemy": {
+          "speed": 300.0,
+          "health": 100,
+          "damage": 30,
+          "shootInterval": 1.5,
+          "score": 1000
+        },
+        "bossBehavior": {
+          "attackPattern": "spread",
+          "spreadBulletCount": 5,
+          "spreadAngle": 60.0,
+          "tripleSpacing": 40.0,
+          "spiralAngleIncrement": 20.0,
+          "waveAmplitude": 80.0,
+          "waveFrequency": 1.5,
+          "rapidFireCount": 4,
+          "rapidFireDelay": 0.15
+        },
+        "collision": {
+          "width": 66,
+          "height": 72,
+          "layer": 1
+        }
+      }
+    },
+    {
+      "id": "background_cave_border",
+      "type": "background",
+      "components": {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "velocity": {
+          "vx": -250.0,
+          "vy": 0.0
+        },
+        "sprite": {
+          "texture": "background_cave",
+          "layer": -1,
+          "animated": false,
+          "scaleX": 4.89,
+          "scaleY": 4.89,
+          "originX": 0.0,
+          "originY": 0.0
+        },
+        "background": {
+          "scrollSpeed": 0.0,
+          "isRepeating": false,
+          "resetPositionX": -12000.0,
+          "startPositionX": 0.0
+        }
+      }
+    },
+    {
+      "id": "background_cave",
+      "type": "background",
+      "components": {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "velocity": {
+          "vx": 0.0,
+          "vy": 0.0
+        },
+        "sprite": {
+          "texture": "background_cave",
+          "layer": -2,
+          "animated": false,
+          "scaleX": 5,
+          "scaleY": 5,
+          "originX": 0.0,
+          "originY": 0.0,
+          "rect": {
+            "x": 0,
+            "y": 230,
+            "width": 2911,
+            "height": 460
+          }
+        },
+        "background": {
+          "scrollSpeed": 0.0,
+          "isRepeating": false,
+          "resetPositionX": -12000.0,
+          "startPositionX": 0.0
+        }
+      }
+    }
+  ],
+  "levels": [
+    {
+      "levelNumber": 1,
+      "name": "Level 1 - Cave Invasion",
+      "description": "Premier niveau d'introduction avec des ennemis basiques",
+      "enemies": [
+        {
+          "enemyId": "enemy_basic_1",
+          "spawnDelay": 1.0,
+          "positionX": 1800,
+          "positionY": 200,
+          "randomSpawn": false
+        },
+        {
+          "enemyId": "enemy_basic_1",
+          "spawnDelay": 2.0,
+          "positionX": 1800,
+          "positionY": 400,
+          "randomSpawn": false
+        },
+        {
+          "enemyId": "enemy_basic_1",
+          "spawnDelay": 3.0,
+          "positionX": 1800,
+          "positionY": 600,
+          "randomSpawn": false
+        },
+        {
+          "enemyId": "enemy_basic_1",
+          "spawnDelay": 4.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_basic_1",
+          "spawnDelay": 5.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_chasing_1",
+          "spawnDelay": 7.0,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_basic_1",
+          "spawnDelay": 8.0,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_basic_1",
+          "spawnDelay": 9.0,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "boss_1",
+          "spawnDelay": 12.0,
+          "positionX": 1600,
+          "positionY": 540,
+          "randomSpawn": false
+        }
+      ]
+    },
+    {
+      "levelNumber": 2,
+      "name": "Level 2 - Deep Cave Assault",
+      "description": "Niveau intermédiaire avec mélange d'ennemis basiques et avancés",
+      "enemies": [
+        {
+          "enemyId": "enemy_basic_1",
+          "spawnDelay": 0.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_basic_1",
+          "spawnDelay": 1.0,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_advanced_1",
+          "spawnDelay": 2.0,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_basic_1",
+          "spawnDelay": 2.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_chasing_1",
+          "spawnDelay": 3.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_advanced_1",
+          "spawnDelay": 4.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_advanced_1",
+          "spawnDelay": 5.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_basic_1",
+          "spawnDelay": 6.0,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_basic_1",
+          "spawnDelay": 6.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_chasing_1",
+          "spawnDelay": 7.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_chasing_1",
+          "spawnDelay": 8.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_advanced_1",
+          "spawnDelay": 9.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_advanced_1",
+          "spawnDelay": 10.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "boss_1",
+          "spawnDelay": 15.0,
+          "positionX": 1600,
+          "positionY": 540,
+          "randomSpawn": false
+        }
+      ]
+    },
+    {
+      "levelNumber": 3,
+      "name": "Level 3 - Final Showdown",
+      "description": "Niveau final avec vagues d'ennemis avancés et boss final",
+      "enemies": [
+        {
+          "enemyId": "enemy_advanced_1",
+          "spawnDelay": 0.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_advanced_1",
+          "spawnDelay": 1.0,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_chasing_1",
+          "spawnDelay": 1.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_advanced_1",
+          "spawnDelay": 2.0,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_chasing_1",
+          "spawnDelay": 2.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_advanced_1",
+          "spawnDelay": 3.0,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_basic_1",
+          "spawnDelay": 3.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_basic_1",
+          "spawnDelay": 3.7,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_basic_1",
+          "spawnDelay": 3.9,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_chasing_1",
+          "spawnDelay": 4.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_advanced_1",
+          "spawnDelay": 5.0,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_advanced_1",
+          "spawnDelay": 5.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_chasing_1",
+          "spawnDelay": 6.0,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_chasing_1",
+          "spawnDelay": 6.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_advanced_1",
+          "spawnDelay": 7.0,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_basic_1",
+          "spawnDelay": 7.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_basic_1",
+          "spawnDelay": 7.7,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_basic_1",
+          "spawnDelay": 7.9,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_advanced_1",
+          "spawnDelay": 8.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_advanced_1",
+          "spawnDelay": 9.0,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_chasing_1",
+          "spawnDelay": 9.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_chasing_1",
+          "spawnDelay": 10.0,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_advanced_1",
+          "spawnDelay": 10.5,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "enemy_advanced_1",
+          "spawnDelay": 11.0,
+          "positionX": 1800,
+          "randomSpawn": true
+        },
+        {
+          "enemyId": "boss_1",
+          "spawnDelay": 15.0,
+          "positionX": 1600,
+          "positionY": 540,
+          "randomSpawn": false
+        }
+      ]
+    }
+  ],
+  "systems": {
+    "movement": {
+      "enabled": true,
+      "priority": 1
+    },
+    "collision": {
+      "enabled": true,
+      "priority": 2
+    },
+    "render": {
+      "enabled": true,
+      "priority": 10
+    }
+  },
+  "bullet": {
+    "speed": 1000.0,
+    "damage": 10,
+    "lifetime": 2.0,
+    "sprite": {
+      "texture": "r-typesheet1",
+      "rect": {
+        "x": 230,
+        "y": 100,
+        "width": 18,
+        "height": 20
+      },
+      "scaleX": 2,
+      "scaleY": 2,
+      "layer": 2,
+      "visible": true,
+      "animated": false
+    },
+    "collision": {
+      "width": 20.0,
+      "height": 40.0,
+      "layer": 2
+    },
+    "offsetX": 50.0,
+    "offsetY": 0.0
+  },
+  "chargedBullet": {
+    "speed": 1200.0,
+    "damage": 50,
+    "lifetime": 2.5,
+    "sprite": {
+      "texture": "r-typesheet1",
+      "rect": {
+        "x": 100,
+        "y": 170,
+        "width": 85,
+        "height": 20
+      },
+      "scaleX": 1.5,
+      "scaleY": 1.5,
+      "layer": 2,
+      "visible": true,
+      "animated": false
+    },
+    "collision": {
+      "width": 120.0,
+      "height": 30.0,
+      "layer": 2
+    },
+    "offsetX": 60.0,
+    "offsetY": 0.0
+  },
+  "enemyBullet": {
+    "speed": 800.0,
+    "damage": 20,
+    "lifetime": 3.0,
+    "sprite": {
+      "texture": "r-typesheet43",
+      "rect": {
+        "x": 130,
+        "y": 0,
+        "width": 17.5,
+        "height": 20
+      },
+      "scaleX": 2.0,
+      "scaleY": 2.0,
+      "layer": 2,
+      "visible": true,
+      "animated": false
+    },
+    "collision": {
+      "width": 30.0,
+      "height": 40.0,
+      "layer": 2
+    },
+    "offsetX": -50.0,
+    "offsetY": 0.0
+  },
+  "powerUps": {
+    "health": {
+      "type": 0,
+      "value": 30.0,
+      "lifetime": 15.0,
+      "speed": -200.0,
+      "sprite": {
+        "texture": "boost",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 190,
+          "height": 140
+        },
+        "scaleX": 0.6,
+        "scaleY": 0.6,
+        "layer": 1,
+        "animated": true
+      },
+      "collision": {
+        "width": 90.0,
+        "height": 65.0,
+        "layer": 0
+      }
+    },
+    "speed": {
+      "type": 1,
+      "value": 150.0,
+      "lifetime": 15.0,
+      "speed": -200.0,
+      "sprite": {
+        "texture": "boost",
+        "rect": {
+          "x": 0,
+          "y": 140,
+          "width": 190,
+          "height": 140
+        },
+        "scaleX": 0.6,
+        "scaleY": 0.6,
+        "layer": 1,
+        "animated": true
+      },
+      "collision": {
+        "width": 90.0,
+        "height": 65.0,
+        "layer": 0
+      }
+    },
+    "fireRate": {
+      "type": 2,
+      "value": 0.5,
+      "lifetime": 15.0,
+      "speed": -200.0,
+      "sprite": {
+        "texture": "boost",
+        "rect": {
+          "x": 0,
+          "y": 280,
+          "width": 190,
+          "height": 140
+        },
+        "scaleX": 0.6,
+        "scaleY": 0.6,
+        "layer": 1,
+        "animated": true
+      },
+      "collision": {
+        "width": 90.0,
+        "height": 65.0,
+        "layer": 0
+      }
+    }
+  },
+  "resources": {
+    "textures": [
+      {
+        "id": "player",
+        "path": "assets/sprites/r-typesheet42.gif",
+        "nbsprite": 5
+      },
+      {
+        "id": "enemy_1",
+        "path": "assets/sprites/r-typesheet5.gif",
+        "nbsprite": 8
+      },
+      {
+        "id": "enemy_2",
+        "path": "assets/sprites/r-typesheet11.gif",
+        "nbsprite": 3
+      },
+      {
+        "id": "enemy_3",
+        "path": "assets/sprites/r-typesheet30a.gif",
+        "nbsprite": 3
+      },
+      {
+        "id": "background_cave",
+        "path": "assets/sprites/r-typebackground-cave.png",
+        "nbsprite": 1
+      },
+      {
+        "id": "bullet",
+        "path": "assets/sprites/r-typesheet1.gif",
+        "nbsprite": 2
+      },
+      {
+        "id": "r-typesheet1",
+        "path": "assets/sprites/r-typesheet1.gif",
+        "nbsprite": 10
+      },
+      {
+        "id": "r-typesheet43",
+        "path": "assets/sprites/r-typesheet43.gif",
+        "nbsprite": 8
+      },
+      {
+        "id": "boost",
+        "path": "assets/sprites/boost.png",
+        "nbsprite": 3
+      },
+      {
+        "id": "explosion",
+        "path": "assets/sprites/r-typesheet44.gif",
+        "nbsprite": 6
+      },
+      {
+        "id": "boss_1",
+        "path": "assets/sprites/r-typesheet30.gif",
+        "nbsprite": 4
+      }
+    ]
+  }
+}

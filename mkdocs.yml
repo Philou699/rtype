@@ -1,0 +1,80 @@
+site_name: R-Type Documentation
+site_description: Complete developer documentation for the R-Type multiplayer game project
+# Update these URLs with your GitHub username and repository name
+site_url: https://MiloKow.github.io/G-CPP-500-LYN-5-2-rtype-1
+repo_url: https://github.com/YOUR_USERNAME/G-CPP-500-LYN-5-2-rtype-1
+repo_name: G-CPP-500-LYN-5-2-rtype-1
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.annotate
+  icon:
+    repo: fontawesome/brands/github
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - admonition
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Overview: getting-started/overview.md
+    - Installation: getting-started/installation.md
+    - Quick Start: getting-started/quick-start.md
+  - Architecture:
+    - ECS Architecture: architecture/ecs.md
+    - Network Architecture: architecture/network.md
+    - System Overview: architecture/systems.md
+  - Network Protocol:
+    - Protocol Overview: network/protocol.md
+    - Message Types: network/messages.md
+    - Implementation: network/implementation.md
+  - Development:
+    - Contributing: development/contributing.md
+    - Build Guide: development/build.md
+    - Technical Stack: development/technical-stack.md
+  - Game Systems:
+    - Modular System: game-systems/modular.md
+    - Data-Driven: game-systems/data-driven.md
+    - Registry: game-systems/registry.md
+
+plugins:
+  - search
+  - git-revision-date-localized
+
+copyright: Copyright &copy; 2025 R-Type Project
+

@@ -1,0 +1,5 @@
+if(EXISTS "/home/philou/tek/tek3/G-CPP-500-LYN-5-2-rtype-1/build/build/Release/tests/unit_tests[1]_tests.cmake")
+  include("/home/philou/tek/tek3/G-CPP-500-LYN-5-2-rtype-1/build/build/Release/tests/unit_tests[1]_tests.cmake")
+else()
+  add_test(unit_tests_NOT_BUILT unit_tests_NOT_BUILT)
+endif()

@@ -1,0 +1,137 @@
+{
+  "game": {
+    "name": "Pong",
+    "version": "1.0.0",
+    "window": {
+      "width": 1920,
+      "height": 1080,
+      "title": "Pong - Classic Arcade"
+    }
+  },
+  "entities": [
+    {
+      "id": "paddle_left",
+      "type": "paddle",
+      "components": {
+        "position": {
+          "x": 50,
+          "y": 490
+        },
+        "velocity": {
+          "vx": 0,
+          "vy": 0
+        },
+        "sprite": {
+          "texture": "paddle",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 20,
+            "height": 100
+          },
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "layer": 1,
+          "centerOrigin": true,
+          "animated": false
+        },
+        "paddle": {
+          "speed": 500.0,
+          "playerId": 0
+        },
+        "collision": {
+          "width": 20,
+          "height": 100,
+          "layer": 1
+        }
+      }
+    },
+    {
+      "id": "paddle_right",
+      "type": "paddle",
+      "components": {
+        "position": {
+          "x": 1850,
+          "y": 490
+        },
+        "velocity": {
+          "vx": 0,
+          "vy": 0
+        },
+        "sprite": {
+          "texture": "paddle",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 20,
+            "height": 100
+          },
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "layer": 1,
+          "centerOrigin": true,
+          "animated": false
+        },
+        "paddle": {
+          "speed": 500.0,
+          "playerId": 1
+        },
+        "collision": {
+          "width": 20,
+          "height": 100,
+          "layer": 1
+        }
+      }
+    },
+    {
+      "id": "ball",
+      "type": "ball",
+      "components": {
+        "position": {
+          "x": 960,
+          "y": 540
+        },
+        "velocity": {
+          "vx": 400,
+          "vy": 300
+        },
+        "sprite": {
+          "texture": "ball",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 20,
+            "height": 20
+          },
+          "scaleX": 1.0,
+          "scaleY": 1.0,
+          "layer": 1,
+          "centerOrigin": true,
+          "animated": false
+        },
+        "ball": {
+          "speed": 500.0
+        },
+        "collision": {
+          "width": 20,
+          "height": 20,
+          "layer": 1
+        }
+      }
+    }
+  ],
+  "textures": [
+    {
+      "id": "paddle",
+      "path": "assets/sprites/paddle.png"
+    },
+    {
+      "id": "ball",
+      "path": "assets/sprites/ball.png"
+    },
+    {
+      "id": "background_pong",
+      "path": "assets/sprites/pong_background.png"
+    }
+  ]
+}
